@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus - Modern SaaS Platform</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            body: ['DM Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfeff',
+              100: '#cffafe',
+              200: '#a5f3fc',
+              300: '#67e8f9',
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#0891b2',
+              700: '#0e7490',
+              800: '#155e75',
+              900: '#164e63',
+            },
+            surface: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              300: '#cbd5e1',
+              400: '#94a3b8',
+              500: '#64748b',
+              600: '#475569',
+              700: '#334155',
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#020617',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    /* =====================
+       Custom Styles
+       ===================== */
+    
+    * { box-sizing: border-box; }
+    
+    body {
+      font-family: 'DM Sans', sans-serif;
+      /* Dynamic background handled by Tailwind classes on body */
+    }
+    
+    /* Gradient Mesh Background - Dark Mode */
+    .hero-gradient-dark {
+      background: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(6, 182, 212, 0.15), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 50%, rgba(34, 211, 238, 0.1), transparent),
+        linear-gradient(180deg, #0f172a 0%, #020617 100%);
+    }
+    
+    /* Gradient Mesh Background - Light Mode */
+    .hero-gradient-light {
+      background: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(6, 182, 212, 0.2), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 50%, rgba(34, 211, 238, 0.15), transparent),
+        linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+    }
+
+    /* Animated Grid Pattern */
+    .grid-pattern {
+      background-image: 
+        linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 20s linear infinite;
+    }
+    
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 60px 60px; }
+    }
+    
+    /* Floating Orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: float 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    
+    .orb-1 {
+      width: 400px;
+      height: 400px;
+      background: rgba(34, 211, 238, 0.15);
+      top: -100px;
+      right: 10%;
+      animation-delay: 0s;
+    }
+    
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: rgba(6, 182, 212, 0.1);
+      bottom: 20%;
+      left: 5%;
+      animation-delay: -3s;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.05); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+    
+    /* Button Glow Effect */
+    .btn-glow {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-glow::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(135deg, #22d3ee, #06b6d4, #22d3ee);
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: -1;
+      filter: blur(12px);
+    }
+    
+    .btn-glow:hover::before {
+      opacity: 0.6;
+    }
+    
+    /* Card Hover Effect */
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+    }
+    
+    /* Dark mode card shadow */
+    .dark .card-hover:hover {
+      box-shadow: 0 25px 50px -12px rgba(34, 211, 238, 0.15);
+    }
+    
+    /* Light mode card shadow */
+    .card-hover:hover {
+      box-shadow: 0 25px 50px -12px rgba(6, 182, 212, 0.2);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Staggered Animation */
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+    .stagger-5 { transition-delay: 0.5s; }
+    .stagger-6 { transition-delay: 0.6s; }
+    
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .dark ::-webkit-scrollbar-track { background: #0f172a; }
+    .dark ::-webkit-scrollbar-thumb { background: #334155; }
+    
+    /* Focus States */
+    *:focus-visible {
+      outline: 2px solid #22d3ee;
+      outline-offset: 2px;
+    }
+    
+    /* Mega Menu Styling */
+    .mega-menu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+    }
+    
+    .mega-menu-trigger:hover .mega-menu,
+    .mega-menu:hover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body class="antialiased bg-white dark:bg-surface-950 text-surface-800 dark:text-surface-300 transition-colors duration-300">
+
+  <!-- =====================
+       NAVBAR
+       ===================== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-surface-900/80 backdrop-blur-xl border-b border-surface-200 dark:border-surface-800 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 font-display font-bold text-xl text-surface-900 dark:text-white">
+          <div class="w-8 h-8 bg-gradient-to-br from-brand-400 to-brand-600 rounded-lg flex items-center justify-center">
+            <i class="bi bi-lightning-fill text-white text-sm"></i>
+          </div>
+          Nexus
+        </a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex items-center gap-2">
+          
+          <!-- Mega Menu Trigger -->
+          <div class="mega-menu-trigger relative">
+            <button class="flex items-center gap-1 text-surface-600 dark:text-surface-300 hover:text-surface-900 dark:hover:text-white transition-colors duration-200 text-sm font-medium px-3 py-2 rounded-lg">
+              Solutions
+              <i class="bi bi-chevron-down text-xs transition-transform"></i>
+            </button>
+            
+            <!-- Mega Menu Dropdown -->
+            <div class="mega-menu absolute top-full left-1/2 -translate-x-1/2 pt-4 w-screen max-w-4xl">
+              <div class="bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-700 rounded-2xl shadow-2xl p-8 grid grid-cols-3 gap-8">
+                <!-- Column 1 -->
+                <div>
+                  <h3 class="font-display font-semibold text-surface-900 dark:text-white mb-4 text-sm">Platform</h3>
+                  <div class="space-y-3">
+                    <a href="#" class="flex items-start gap-3 p-2 rounded-lg hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors group">
+                      <div class="w-10 h-10 bg-brand-100 dark:bg-brand-900/30 rounded-lg flex items-center justify-center text-brand-600 dark:text-brand-400 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-graph-up-arrow"></i>
+                      </div>
+                      <div>
+                        <div class="font-medium text-surface-900 dark:text-white text-sm">Analytics</div>
+                        <div class="text-xs text-surface-500">Track performance in real-time.</div>
+                      </div>
+                    </a>
+                    <a href="#" class="flex items-start gap-3 p-2 rounded-lg hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors group">
+                      <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center text-purple-600 dark:text-purple-400 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-robot"></i>
+                      </div>
+                      <div>
+                        <div class="font-medium text-surface-900 dark:text-white text-sm">Automation</div>
+                        <div class="text-xs text-surface-500">AI-powered workflows.</div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+                
+                <!-- Column 2 -->
+                <div>
+                  <h3 class="font-display font-semibold text-surface-900 dark:text-white mb-4 text-sm">Resources</h3>
+                  <div class="space-y-3">
+                    <a href="#" class="flex items-start gap-3 p-2 rounded-lg hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors group">
+                      <div class="w-10 h-10 bg-orange-100 dark:bg-orange-900/30 rounded-lg flex items-center justify-center text-orange-600 dark:text-orange-400 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-book"></i>
+                      </div>
+                      <div>
+                        <div class="font-medium text-surface-900 dark:text-white text-sm">Documentation</div>
+                        <div class="text-xs text-surface-500">Start integrating easily.</div>
+                      </div>
+                    </a>
+                    <a href="#" class="flex items-start gap-3 p-2 rounded-lg hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors group">
+                      <div class="w-10 h-10 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center text-green-600 dark:text-green-400 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-people"></i>
+                      </div>
+                      <div>
+                        <div class="font-medium text-surface-900 dark:text-white text-sm">Community</div>
+                        <div class="text-xs text-surface-500">Join 10k+ developers.</div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+                
+                <!-- Column 3: Featured -->
+                <div class="bg-gradient-to-br from-brand-500 to-brand-700 rounded-xl p-6 text-white flex flex-col justify-between">
+                  <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider opacity-80">New Release</span>
+                    <h4 class="font-display font-bold text-xl mt-2 mb-2">Nexus AI 2.0</h4>
+                    <p class="text-sm opacity-90">Automate 80% of your repetitive tasks with our new AI engine.</p>
+                  </div>
+                  <a href="#" class="inline-flex items-center gap-2 text-sm font-semibold mt-4 hover:underline">
+                    Learn more <i class="bi bi-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="#about" class="text-surface-600 dark:text-surface-300 hover:text-surface-900 dark:hover:text-white transition-colors duration-200 text-sm font-medium px-3 py-2 rounded-lg">About</a>
+          <a href="#pricing" class="text-surface-600 dark:text-surface-300 hover:text-surface-900 dark:hover:text-white transition-colors duration-200 text-sm font-medium px-3 py-2 rounded-lg">Pricing</a>
+          <a href="#testimonials" class="text-surface-600 dark:text-surface-300 hover:text-surface-900 dark:hover:text-white transition-colors duration-200 text-sm font-medium px-3 py-2 rounded-lg">Testimonials</a>
+        </div>
+        
+        <!-- Desktop CTA -->
+        <div class="hidden lg:flex items-center gap-4">
+          <button id="themeToggle" class="p-2 text-surface-500 dark:text-surface-400 hover:text-surface-900 dark:hover:text-white hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-all" aria-label="Toggle theme">
+            <i class="bi bi-moon-stars text-lg dark:hidden"></i>
+            <i class="bi bi-sun text-lg hidden dark:block"></i>
+          </button>
+          <a href="#" class="text-sm font-medium text-surface-600 dark:text-surface-300 hover:text-surface-900 dark:hover:text-white transition-colors duration-200">Sign In</a>
+          <a href="#" class="btn-glow inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-400 text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition-all duration-300 shadow-lg shadow-brand-500/20">
+            Get Started
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <div class="lg:flex items-center gap-2 hidden">
+             <!-- theme toggle for logic simplicity, hidden on mobile view to be inside menu -->
+        </div>
+        
+        <button id="mobileMenuBtn" class="lg:hidden p-2 text-surface-600 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors" aria-label="Toggle menu">
+          <i class="bi bi-list text-2xl"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="lg:hidden hidden bg-white dark:bg-surface-900 border-t border-surface-200 dark:border-surface-700">
+      <div class="px-4 py-6 space-y-4">
+        
+        <!-- Mobile Mega Menu Links -->
+        <div class="space-y-2">
+          <button id="mobileSolutionsBtn" class="w-full flex items-center justify-between text-surface-700 dark:text-surface-200 py-2 font-medium">
+            Solutions <i class="bi bi-chevron-down text-xs transition-transform" id="mobileChev"></i>
+          </button>
+          <div id="mobileSolutionsMenu" class="hidden pl-4 space-y-3 border-l-2 border-surface-200 dark:border-surface-700">
+            <a href="#" class="block text-sm text-surface-600 dark:text-surface-400 py-1">Analytics</a>
+            <a href="#" class="block text-sm text-surface-600 dark:text-surface-400 py-1">Automation</a>
+            <a href="#" class="block text-sm text-surface-600 dark:text-surface-400 py-1">Documentation</a>
+          </div>
+        </div>
+        
+        <a href="#about" class="block text-surface-700 dark:text-surface-200 py-2 font-medium">About</a>
+        <a href="#pricing" class="block text-surface-700 dark:text-surface-200 py-2 font-medium">Pricing</a>
+        <a href="#testimonials" class="block text-surface-700 dark:text-surface-200 py-2 font-medium">Testimonials</a>
+        
+        <div class="pt-4 border-t border-surface-200 dark:border-surface-700 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-surface-500">Theme</span>
+            <button id="mobileThemeToggle" class="p-2 text-surface-500 dark:text-surface-400 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg">
+              <span class="dark:hidden"><i class="bi bi-moon-stars"></i> Dark</span>
+              <span class="hidden dark:inline"><i class="bi bi-sun"></i> Light</span>
+            </button>
+          </div>
+          <a href="#" class="block text-center text-surface-600 dark:text-surface-300 py-2">Sign In</a>
+          <a href="#" class="block text-center bg-brand-500 hover:bg-brand-400 text-white font-semibold px-5 py-3 rounded-lg transition-colors">
+            Get Started
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =====================
+       HERO SECTION
+       ===================== -->
+  <section class="relative min-h-screen flex items-center hero-gradient-light dark:hero-gradient-dark overflow-hidden">
+    
+    <!-- Animated Grid -->
+    <div class="absolute inset-0 grid-pattern opacity-50 dark:opacity-100"></div>
+    
+    <!-- Floating Orbs (Visible only in dark for aesthetics) -->
+    <div class="orb orb-1 hidden dark:block"></div>
+    <div class="orb orb-2 hidden dark:block"></div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-0">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center min-h-screen lg:min-h-0 lg:py-20">
+        
+        <!-- Hero Content -->
+        <div class="text-center lg:text-left pt-16 lg:pt-0">
+          <!-- Badge -->
+          <div class="reveal inline-flex items-center gap-2 bg-surface-100 dark:bg-surface-800/50 border border-surface-200 dark:border-surface-700 rounded-full px-4 py-2 mb-6">
+            <span class="w-2 h-2 bg-brand-500 rounded-full animate-pulse"></span>
+            <span class="text-sm text-surface-600 dark:text-surface-300">New: AI-powered analytics released</span>
+          </div>
+          
+          <!-- Heading -->
+          <h1 class="reveal stagger-1 font-display font-bold text-4xl sm:text-5xl lg:text-6xl xl:text-7xl text-surface-900 dark:text-white leading-tight mb-6">
+            Build faster with
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-brand-600 dark:from-brand-300 dark:to-brand-500">
+              intelligent tools
+            </span>
+          </h1>
+          
+          <!-- Subtitle -->
+          <p class="reveal stagger-2 text-lg lg:text-xl text-surface-600 dark:text-surface-400 max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+            Nexus helps modern teams ship products 10x faster with automated workflows, real-time collaboration, and powerful integrations.
+          </p>
+          
+          <!-- CTA Buttons -->
+          <div class="reveal stagger-3 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+            <a href="#" class="btn-glow inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-400 text-white font-semibold px-8 py-4 rounded-xl text-base transition-all duration-300 shadow-lg shadow-brand-500/20">
+              Start Free Trial
+              <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="#" class="inline-flex items-center justify-center gap-2 bg-white dark:bg-transparent border border-surface-300 dark:border-surface-600 hover:border-surface-400 dark:hover:border-surface-500 hover:bg-surface-50 dark:hover:bg-surface-800/50 text-surface-700 dark:text-white font-medium px-8 py-4 rounded-xl text-base transition-all duration-300">
+              <i class="bi bi-play-circle"></i>
+              Watch Demo
+            </a>
+          </div>
+          
+          <!-- Trust Indicators -->
+          <div class="reveal stagger-4 mt-12 pt-8 border-t border-surface-200 dark:border-surface-800">
+            <p class="text-sm text-surface-500 mb-4">Trusted by 10,000+ companies worldwide</p>
+            <div class="flex items-center justify-center lg:justify-start gap-8 text-surface-400">
+              <i class="bi bi-google text-2xl"></i>
+              <i class="bi bi-microsoft text-2xl"></i>
+              <i class="bi bi-apple text-2xl"></i>
+              <i class="bi bi-slack text-2xl"></i>
+              <i class="bi bi-spotify text-2xl"></i>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Hero Image -->
+        <div class="reveal stagger-5 hidden lg:block">
+          <div class="relative bg-white dark:bg-surface-800/50 border border-surface-200 dark:border-surface-700 rounded-2xl overflow-hidden shadow-2xl shadow-surface-200/50 dark:shadow-none">
+            <!-- Mock Dashboard -->
+            <div class="p-1">
+              <div class="bg-surface-50 dark:bg-surface-900 rounded-xl overflow-hidden">
+                <!-- Header Bar -->
+                <div class="flex items-center gap-2 px-4 py-3 bg-surface-100 dark:bg-surface-800 border-b border-surface-200 dark:border-surface-700">
+                  <div class="flex gap-1.5">
+                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                  </div>
+                  <div class="flex-1 text-center text-xs text-surface-400">nexus.app/dashboard</div>
+                </div>
+                <!-- Content -->
+                <div class="p-6 space-y-4">
+                  <div class="flex gap-4">
+                    <div class="flex-1 bg-gradient-to-br from-brand-50 to-brand-100 dark:from-brand-500/20 dark:to-brand-600/10 border border-brand-200 dark:border-brand-500/20 rounded-lg p-4">
+                      <div class="text-2xl font-display font-bold text-surface-900 dark:text-white mb-1">$48.2K</div>
+                      <div class="text-sm text-surface-500 dark:text-surface-400">Revenue this month</div>
+                    </div>
+                    <div class="flex-1 bg-surface-100 dark:bg-surface-800 border border-surface-200 dark:border-surface-700 rounded-lg p-4">
+                      <div class="text-2xl font-display font-bold text-surface-900 dark:text-white mb-1">2,847</div>
+                      <div class="text-sm text-surface-500 dark:text-surface-400">Active users</div>
+                    </div>
+                  </div>
+                  <!-- Chart Mock -->
+                  <div class="bg-surface-100 dark:bg-surface-800 border border-surface-200 dark:border-surface-700 rounded-lg p-4">
+                    <div class="flex items-end gap-2 h-32">
+                      <div class="flex-1 bg-brand-200 dark:bg-brand-500/30 rounded-t" style="height: 40%"></div>
+                      <div class="flex-1 bg-brand-300 dark:bg-brand-500/40 rounded-t" style="height: 55%"></div>
+                      <div class="flex-1 bg-brand-300 dark:bg-brand-500/50 rounded-t" style="height: 45%"></div>
+                      <div class="flex-1 bg-brand-400 dark:bg-brand-500/60 rounded-t" style="height: 70%"></div>
+                      <div class="flex-1 bg-brand-400 dark:bg-brand-500/70 rounded-t" style="height: 85%"></div>
+                      <div class="flex-1 bg-brand-500 dark:bg-brand-500/80 rounded-t" style="height: 65%"></div>
+                      <div class="flex-1 bg-brand-600 dark:bg-brand-500 rounded-t" style="height: 100%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:block">
+      <div class="w-6 h-10 border-2 border-surface-300 dark:border-surface-600 rounded-full flex justify-center">
+        <div class="w-1.5 h-3 bg-brand-500 rounded-full mt-2 animate-bounce"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================
+       FEATURES SECTION
+       ===================== -->
+  <section id="features" class="relative py-24 lg:py-32 bg-surface-50 dark:bg-surface-950 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
+        <span class="reveal inline-block text-brand-600 dark:text-brand-400 font-medium text-sm tracking-wider uppercase mb-4">Features</span>
+        <h2 class="reveal stagger-1 font-display font-bold text-3xl lg:text-5xl text-surface-900 dark:text-white mb-6">
+          Everything you need to scale
+        </h2>
+        <p class="reveal stagger-2 text-surface-500 dark:text-surface-400 text-lg">
+          Powerful features designed to help your team move faster and work smarter.
+        </p>
+      </div>
+      
+      <!-- Features Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        
+        <!-- Feature Cards -->
+        <!-- Note: Added light mode bg/border classes -->
+        
+        <div class="reveal stagger-1 card-hover group bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-800 hover:border-brand-500/50 rounded-2xl p-8">
+          <div class="w-14 h-14 bg-brand-100 dark:bg-brand-900/30 border border-brand-200 dark:border-brand-500/20 rounded-xl flex items-center justify-center mb-6 transition-colors">
+            <i class="bi bi-lightning-charge-fill text-brand-600 dark:text-brand-400 text-2xl"></i>
+          </div>
+          <h3 class="font-display font-semibold text-xl text-surface-900 dark:text-white mb-3">Lightning Fast</h3>
+          <p class="text-surface-500 dark:text-surface-400 leading-relaxed">Built for speed. Our platform loads in milliseconds, keeping your team productive.</p>
+        </div>
+        
+        <div class="reveal stagger-2 card-hover group bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-800 hover:border-brand-500/50 rounded-2xl p-8">
+          <div class="w-14 h-14 bg-brand-100 dark:bg-brand-900/30 border border-brand-200 dark:border-brand-500/20 rounded-xl flex items-center justify-center mb-6">
+            <i class="bi bi-shield-check text-brand-600 dark:text-brand-400 text-2xl"></i>
+          </div>
+          <h3 class="font-display font-semibold text-xl text-surface-900 dark:text-white mb-3">Enterprise Security</h3>
+          <p class="text-surface-500 dark:text-surface-400 leading-relaxed">Bank-grade encryption and SOC 2 compliance to keep your data safe.</p>
+        </div>
+        
+        <div class="reveal stagger-3 card-hover group bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-800 hover:border-brand-500/50 rounded-2xl p-8">
+          <div class="w-14 h-14 bg-brand-100 dark:bg-brand-900/30 border border-brand-200 dark:border-brand-500/20 rounded-xl flex items-center justify-center mb-6">
+            <i class="bi bi-people-fill text-brand-600 dark:text-brand-400 text-2xl"></i>
+          </div>
+          <h3 class="font-display font-semibold text-xl text-surface-900 dark:text-white mb-3">Team Collaboration</h3>
+          <p class="text-surface-500 dark:text-surface-400 leading-relaxed">Real-time collaboration tools that keep everyone on the same page.</p>
+        </div>
+        
+        <div class="reveal stagger-4 card-hover group bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-800 hover:border-brand-500/50 rounded-2xl p-8">
+          <div class="w-14 h-14 bg-brand-100 dark:bg-brand-900/30 border border-brand-200 dark:border-brand-500/20 rounded-xl flex items-center justify-center mb-6">
+            <i class="bi bi-graph-up-arrow text-brand-600 dark:text-brand-400 text-2xl"></i>
+          </div>
+          <h3 class="font-display font-semibold text-xl text-surface-900 dark:text-white mb-3">Advanced Analytics</h3>
+          <p class="text-surface-500 dark:text-surface-400 leading-relaxed">Deep insights into your workflow with customizable dashboards and reports.</p>
+        </div>
+        
+        <div class="reveal stagger-5 card-hover group bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-800 hover:border-brand-500/50 rounded-2xl p-8">
+          <div class="w-14 h-14 bg-brand-100 dark:bg-brand-900/30 border border-brand-200 dark:border-brand-500/20 rounded-xl flex items-center justify-center mb-6">
+            <i class="bi bi-plug-fill text-brand-600 dark:text-brand-400 text-2xl"></i>
+          </div>
+          <h3 class="font-display font-semibold text-xl text-surface-900 dark:text-white mb-3">Easy Integrations</h3>
+          <p class="text-surface-500 dark:text-surface-400 leading-relaxed">Connect with 100+ tools you already use. Set up in minutes, not hours.</p>
+        </div>
+        
+        <div class="reveal stagger-6 card-hover group bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-800 hover:border-brand-500/50 rounded-2xl p-8">
+          <div class="w-14 h-14 bg-brand-100 dark:bg-brand-900/30 border border-brand-200 dark:border-brand-500/20 rounded-xl flex items-center justify-center mb-6">
+            <i class="bi bi-cpu-fill text-brand-600 dark:text-brand-400 text-2xl"></i>
+          </div>
+          <h3 class="font-display font-semibold text-xl text-surface-900 dark:text-white mb-3">AI-Powered</h3>
+          <p class="text-surface-500 dark:text-surface-400 leading-relaxed">Smart suggestions and automation powered by cutting-edge AI technology.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================
+       ABOUT & PRICING & TESTIMONIALS
+       (Kept similar structure with light/dark mode classes added)
+       ===================== -->
+  
+  <!-- About Section -->
+  <section id="about" class="relative py-24 lg:py-32 overflow-hidden bg-white dark:bg-surface-900 transition-colors">
+    <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-brand-50 to-transparent dark:from-brand-500/5 dark:to-transparent"></div>
+    
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        
+        <!-- Image -->
+        <div class="reveal order-2 lg:order-1">
+          <div class="relative">
+            <div class="absolute -inset-4 bg-gradient-to-r from-brand-500/10 to-brand-600/5 rounded-3xl blur-2xl"></div>
+            <div class="relative bg-surface-100 dark:bg-surface-800 border border-surface-200 dark:border-surface-700 rounded-2xl overflow-hidden shadow-xl">
+              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Team collaboration" class="w-full h-80 lg:h-96 object-cover">
+              <div class="absolute bottom-6 left-6 right-6 bg-white/90 dark:bg-surface-900/90 backdrop-blur border border-surface-200 dark:border-surface-700 rounded-xl p-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="text-2xl font-display font-bold text-surface-900 dark:text-white">98%</div>
+                    <div class="text-sm text-surface-500 dark:text-surface-400">Customer satisfaction</div>
+                  </div>
+                  <div class="flex -space-x-2">
+                    <img src="https://i.pravatar.cc/40?img=1" class="w-8 h-8 rounded-full border-2 border-white dark:border-surface-900" alt="">
+                    <img src="https://i.pravatar.cc/40?img=2" class="w-8 h-8 rounded-full border-2 border-white dark:border-surface-900" alt="">
+                    <img src="https://i.pravatar.cc/40?img=3" class="w-8 h-8 rounded-full border-2 border-white dark:border-surface-900" alt="">
+                    <div class="w-8 h-8 rounded-full border-2 border-white dark:border-surface-900 bg-brand-500 flex items-center justify-center text-xs font-bold text-white">+5K</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Content -->
+        <div class="order-1 lg:order-2">
+          <span class="reveal inline-block text-brand-600 dark:text-brand-400 font-medium text-sm tracking-wider uppercase mb-4">About Us</span>
+          <h2 class="reveal stagger-1 font-display font-bold text-3xl lg:text-5xl text-surface-900 dark:text-white mb-6">
+            Built by engineers, for engineers
+          </h2>
+          <p class="reveal stagger-2 text-surface-600 dark:text-surface-400 text-lg mb-8 leading-relaxed">
+            We started Nexus in 2020 with a simple mission: make software development more efficient and enjoyable. Today, we serve thousands of teams worldwide.
+          </p>
+          
+          <div class="reveal stagger-3 space-y-4 mb-8">
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-6 h-6 rounded-full bg-brand-100 dark:bg-brand-500/20 flex items-center justify-center mt-0.5">
+                <i class="bi bi-check2 text-brand-600 dark:text-brand-400 text-sm"></i>
+              </div>
+              <div>
+                <h4 class="font-medium text-surface-900 dark:text-white mb-1">Founded by ex-Google engineers</h4>
+                <p class="text-surface-500 dark:text-surface-400 text-sm">Deep expertise in building scalable systems</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-6 h-6 rounded-full bg-brand-100 dark:bg-brand-500/20 flex items-center justify-center mt-0.5">
+                <i class="bi bi-check2 text-brand-600 dark:text-brand-400 text-sm"></i>
+              </div>
+              <div>
+                <h4 class="font-medium text-surface-900 dark:text-white mb-1">Remote-first company</h4>
+                <p class="text-surface-500 dark:text-surface-400 text-sm">50+ team members across 12 countries</p>
+              </div>
+            </div>
+          </div>
+          
+          <a href="#" class="reveal stagger-4 inline-flex items-center gap-2 text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 font-medium transition-colors">
+            Learn more about our story <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="relative py-24 lg:py-32 bg-surface-50 dark:bg-surface-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="reveal inline-block text-brand-600 dark:text-brand-400 font-medium text-sm tracking-wider uppercase mb-4">Pricing</span>
+        <h2 class="reveal stagger-1 font-display font-bold text-3xl lg:text-5xl text-surface-900 dark:text-white mb-6">Simple, transparent pricing</h2>
+        <p class="reveal stagger-2 text-surface-500 dark:text-surface-400 text-lg">No hidden fees. No surprises.</p>
+      </div>
+      
+      <div class="grid lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        
+        <!-- Starter -->
+        <div class="reveal stagger-1 card-hover bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-800 rounded-2xl p-8">
+          <div class="mb-6">
+            <h3 class="font-display font-semibold text-xl text-surface-900 dark:text-white mb-2">Starter</h3>
+            <p class="text-surface-500 dark:text-surface-400 text-sm">Perfect for small teams</p>
+          </div>
+          <div class="mb-6">
+            <span class="font-display font-bold text-4xl text-surface-900 dark:text-white">$19</span>
+            <span class="text-surface-500 dark:text-surface-400">/month</span>
+          </div>
+          <ul class="space-y-4 mb-8 text-sm">
+            <li class="flex items-center gap-3 text-surface-600 dark:text-surface-300"><i class="bi bi-check-circle-fill text-brand-500"></i> Up to 5 team members</li>
+            <li class="flex items-center gap-3 text-surface-600 dark:text-surface-300"><i class="bi bi-check-circle-fill text-brand-500"></i> 10GB storage</li>
+            <li class="flex items-center gap-3 text-surface-400 dark:text-surface-500"><i class="bi bi-x-circle"></i> Advanced integrations</li>
+          </ul>
+          <a href="#" class="block text-center border border-surface-300 dark:border-surface-600 hover:border-brand-500 hover:text-brand-600 text-surface-700 dark:text-white font-medium px-6 py-3 rounded-xl transition-all">Get Started</a>
+        </div>
+        
+        <!-- Pro -->
+        <div class="reveal stagger-2 card-hover relative bg-gradient-to-b from-brand-50 to-white dark:from-brand-500/10 dark:to-transparent border-2 border-brand-500 rounded-2xl p-8 scale-105 z-10 shadow-xl shadow-brand-500/10">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-500 text-white font-semibold text-xs px-4 py-1 rounded-full shadow-lg">Most Popular</div>
+          <div class="mb-6">
+            <h3 class="font-display font-semibold text-xl text-surface-900 dark:text-white mb-2">Pro</h3>
+            <p class="text-surface-500 dark:text-surface-400 text-sm">Best for growing businesses</p>
+          </div>
+          <div class="mb-6">
+            <span class="font-display font-bold text-4xl text-surface-900 dark:text-white">$49</span>
+            <span class="text-surface-500 dark:text-surface-400">/month</span>
+          </div>
+          <ul class="space-y-4 mb-8 text-sm">
+            <li class="flex items-center gap-3 text-surface-700 dark:text-surface-200"><i class="bi bi-check-circle-fill text-brand-500"></i> Up to 20 team members</li>
+            <li class="flex items-center gap-3 text-surface-700 dark:text-surface-200"><i class="bi bi-check-circle-fill text-brand-500"></i> 100GB storage</li>
+            <li class="flex items-center gap-3 text-surface-700 dark:text-surface-200"><i class="bi bi-check-circle-fill text-brand-500"></i> All integrations</li>
+          </ul>
+          <a href="#" class="btn-glow block text-center bg-brand-500 hover:bg-brand-400 text-white font-semibold px-6 py-3 rounded-xl transition-all">Get Started</a>
+        </div>
+        
+        <!-- Enterprise -->
+        <div class="reveal stagger-3 card-hover bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-800 rounded-2xl p-8">
+          <div class="mb-6">
+            <h3 class="font-display font-semibold text-xl text-surface-900 dark:text-white mb-2">Enterprise</h3>
+            <p class="text-surface-500 dark:text-surface-400 text-sm">For large organizations</p>
+          </div>
+          <div class="mb-6">
+            <span class="font-display font-bold text-4xl text-surface-900 dark:text-white">$99</span>
+            <span class="text-surface-500 dark:text-surface-400">/month</span>
+          </div>
+          <ul class="space-y-4 mb-8 text-sm">
+            <li class="flex items-center gap-3 text-surface-600 dark:text-surface-300"><i class="bi bi-check-circle-fill text-brand-500"></i> Unlimited members</li>
+            <li class="flex items-center gap-3 text-surface-600 dark:text-surface-300"><i class="bi bi-check-circle-fill text-brand-500"></i> Unlimited storage</li>
+            <li class="flex items-center gap-3 text-surface-600 dark:text-surface-300"><i class="bi bi-check-circle-fill text-brand-500"></i> 24/7 support</li>
+          </ul>
+          <a href="#" class="block text-center border border-surface-300 dark:border-surface-600 hover:border-brand-500 hover:text-brand-600 text-surface-700 dark:text-white font-medium px-6 py-3 rounded-xl transition-all">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials & Footer (Condensed for brevity, same logic applied) -->
+  <section id="testimonials" class="py-24 lg:py-32 bg-white dark:bg-surface-900 transition-colors">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="reveal font-display font-bold text-3xl lg:text-5xl text-surface-900 dark:text-white mb-6">Loved by teams everywhere</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="reveal stagger-1 card-hover bg-surface-50 dark:bg-surface-800/50 border border-surface-200 dark:border-surface-700 rounded-2xl p-8">
+          <div class="flex gap-1 mb-4 text-yellow-400"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="text-surface-600 dark:text-surface-300 mb-6">"Nexus has completely transformed how our team works. We've cut our deployment time by 60%."</p>
+          <div class="flex items-center gap-4">
+            <img src="https://i.pravatar.cc/48?img=11" alt="Sarah Chen" class="w-12 h-12 rounded-full">
+            <div><div class="font-medium text-surface-900 dark:text-white">Sarah Chen</div><div class="text-sm text-surface-500">Engineering Lead</div></div>
+          </div>
+        </div>
+        <div class="reveal stagger-2 card-hover bg-surface-50 dark:bg-surface-800/50 border border-surface-200 dark:border-surface-700 rounded-2xl p-8">
+           <div class="flex gap-1 mb-4 text-yellow-400"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="text-surface-600 dark:text-surface-300 mb-6">"The best investment we've made this year. The AI suggestions are incredibly accurate."</p>
+          <div class="flex items-center gap-4">
+            <img src="https://i.pravatar.cc/48?img=12" alt="Marcus Johnson" class="w-12 h-12 rounded-full">
+            <div><div class="font-medium text-surface-900 dark:text-white">Marcus Johnson</div><div class="text-sm text-surface-500">CTO</div></div>
+          </div>
+        </div>
+        <div class="reveal stagger-3 card-hover bg-surface-50 dark:bg-surface-800/50 border border-surface-200 dark:border-surface-700 rounded-2xl p-8">
+           <div class="flex gap-1 mb-4 text-yellow-400"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="text-surface-600 dark:text-surface-300 mb-6">"Finally, a tool that understands modern development workflows. Support is outstanding."</p>
+          <div class="flex items-center gap-4">
+            <img src="https://i.pravatar.cc/48?img=9" alt="Emily Rodriguez" class="w-12 h-12 rounded-full">
+            <div><div class="font-medium text-surface-900 dark:text-white">Emily Rodriguez</div><div class="text-sm text-surface-500">Product Manager</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24 lg:py-32 bg-gradient-to-r from-brand-600 to-brand-700 relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <h2 class="reveal font-display font-bold text-3xl lg:text-5xl text-white mb-6">Ready to build faster?</h2>
+      <p class="reveal stagger-1 text-brand-100 text-lg mb-10">Join over 10,000 teams already using Nexus.</p>
+      <div class="reveal stagger-2 flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#" class="inline-flex items-center justify-center gap-2 bg-white text-brand-700 font-semibold px-8 py-4 rounded-xl hover:bg-brand-50 transition-all">Start Free Trial <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-surface-100 dark:bg-surface-950 border-t border-surface-200 dark:border-surface-800 py-16 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div class="col-span-2 lg:col-span-1">
+          <a href="#" class="flex items-center gap-2 font-display font-bold text-xl text-surface-900 dark:text-white mb-4">
+            <div class="w-8 h-8 bg-gradient-to-br from-brand-400 to-brand-600 rounded-lg flex items-center justify-center"><i class="bi bi-lightning-fill text-white text-sm"></i></div>
+            Nexus
+          </a>
+          <p class="text-surface-500 text-sm">Modern tools for modern teams.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-surface-900 dark:text-white mb-4">Product</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#" class="text-surface-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Features</a></li>
+            <li><a href="#" class="text-surface-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-surface-900 dark:text-white mb-4">Company</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#" class="text-surface-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About</a></li>
+            <li><a href="#" class="text-surface-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-surface-900 dark:text-white mb-4">Legal</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#" class="text-surface-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Privacy</a></li>
+            <li><a href="#" class="text-surface-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-surface-200 dark:border-surface-800 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-surface-500">
+        <p>2024 Nexus, Inc.</p>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-brand-600 dark:hover:text-brand-400"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="hover:text-brand-600 dark:hover:text-brand-400"><i class="bi bi-github"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================
+       JAVASCRIPT
+       ===================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      
+      // =====================
+      // Theme Toggle Logic
+      // =====================
+      const html = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+      
+      // Function to set theme
+      function setTheme(theme) {
+        if (theme === 'dark') {
+          html.classList.add('dark');
+          localStorage.setItem('theme', 'dark');
+        } else {
+          html.classList.remove('dark');
+          localStorage.setItem('theme', 'light');
+        }
+      }
+
+      // Initialize theme on load
+      // Check localStorage first, then system preference
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        setTheme('dark');
+      } else {
+        setTheme('light');
+      }
+
+      // Desktop Toggle
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function() {
+          if (html.classList.contains('dark')) {
+            setTheme('light');
+          } else {
+            setTheme('dark');
+          }
+        });
+      }
+
+      // Mobile Toggle
+      if (mobileThemeToggle) {
+        mobileThemeToggle.addEventListener('click', function() {
+          if (html.classList.contains('dark')) {
+            setTheme('light');
+          } else {
+            setTheme('dark');
+          }
+        });
+      }
+
+      // =====================
+      // Mobile Menu Logic
+      // =====================
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      let isMenuOpen = false;
+      
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', function() {
+          isMenuOpen = !isMenuOpen;
+          mobileMenu.classList.toggle('hidden');
+          mobileMenuBtn.innerHTML = isMenuOpen 
+            ? '<i class="bi bi-x-lg text-2xl"></i>' 
+            : '<i class="bi bi-list text-2xl"></i>';
+        });
+      }
+
+      // Mobile Mega Menu Accordion
+      const mobileSolutionsBtn = document.getElementById('mobileSolutionsBtn');
+      const mobileSolutionsMenu = document.getElementById('mobileSolutionsMenu');
+      const mobileChev = document.getElementById('mobileChev');
+      let isMegaOpen = false;
+
+      if(mobileSolutionsBtn) {
+        mobileSolutionsBtn.addEventListener('click', function() {
+          isMegaOpen = !isMegaOpen;
+          mobileSolutionsMenu.classList.toggle('hidden');
+          mobileChev.style.transform = isMegaOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+      }
+
+      // =====================
+      // Scroll Reveal
+      // =====================
+      const revealElements = document.querySelectorAll('.reveal');
+      
+      const revealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+      
+      revealElements.forEach(function(el) { revealObserver.observe(el); });
+      
+      // =====================
+      // Smooth Scroll
+      // =====================
+      document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === '#') return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            // Close mobile menu if open
+            if(isMenuOpen) {
+                isMenuOpen = false;
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.innerHTML = '<i class="bi bi-list text-2xl"></i>';
+            }
+            
+            const offsetTop = target.offsetTop - 80;
+            window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
